@@ -279,7 +279,7 @@ function renderCmp(){
  $('#cmpOut').innerHTML=`<div class="cmp"><table><thead><tr><th>Categoría</th>${ws.map(w=>`<th>${esc(w.n)}</th>`).join('')}</tr></thead><tbody><tr class="best"><td><b>Índice total</b></td>${tots.map(v=>`<td class="n" style="${v===best?'background:var(--y);color:var(--yink)':''}">${v}</td>`).join('')}</tr>${rows}</tbody></table></div>
  <h2>Lo más fuerte y lo más débil</h2>
  ${ws.map(w=>{const arr=CATS.filter(c=>w.s[c.k][0]!=null).map(c=>[c.n,w.s[c.k][0]]).sort((a,b)=>b[1]-a[1]);return `<p><b>${esc(w.n)}:</b> mejor en ${esc(arr[0][0].toLowerCase())} (${arr[0][1]}), más débil en ${esc(arr[arr.length-1][0].toLowerCase())} (${arr[arr.length-1][1]}).</p>`}).join('')}
- <p class="note">"—" es sin dato: no cuenta en el total. En amarillo, la mejor de cada categoría.</p>`;
+ <p class="note">En amarillo, la mejor de cada categoría. Tocá una billetera en el ranking para ver el detalle y las fuentes de cada puntaje.</p>`;
 }
 function renderRec(){
  const f=new FormData($('#quiz'));const uso=f.get('uso'),monto=f.get('monto'),prio=f.get('prio');
@@ -303,7 +303,7 @@ function renderRec(){
 function renderMeth(){
  const tw=CATS.reduce((a,c)=>a+c.w,0);
  $('#methOut').innerHTML=CATS.map(c=>`<div class="cat"><span><b>${esc(c.n)}</b></span><b>${c.w}%</b><div class="bar"><i style="width:${c.w/tw*100*2.5}%"></i></div><p>${esc(c.d)}</p></div>`).join('')+
- `<h2>Escala</h2><p><b>75 o más:</b> buena. <b>60 a 74:</b> aceptable. <b>Menos de 60:</b> mejorable.</p>`;
+ `<h2>Cómo se mide cada categoría técnica</h2><p><b>Privacidad de la app:</b> partimos de 100 y restamos 4 puntos por cada rastreador detectado por Exodus Privacy, 15 por el permiso "mostrar sobre otras apps", 10 por ver todas las apps instaladas y 5 por cada permiso sensible (contactos, micrófono, ubicación precisa, número de teléfono). Sumamos 5 si la app se protege contra ventanas superpuestas.</p><p><b>Seguridad web:</b> usamos el puntaje de Mozilla Observatory del sitio oficial. Si el sitio bloquea el escáner, asignamos 50 y lo aclaramos en la ficha.</p><h2>Escala</h2><p><b>75 o más:</b> buena. <b>60 a 74:</b> aceptable. <b>Menos de 60:</b> mejorable.</p>`;
 }
 const VIEWS=['ranking','detalle','comparar','recomendar','planes','metodologia','cambios','corregir'];
 function route(){

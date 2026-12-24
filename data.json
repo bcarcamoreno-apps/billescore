@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-24",
- "version": "0.3",
+ "version": "0.4",
  "wallets": [
   {
    "id": "naranjax",
@@ -11,7 +11,7 @@
    "t": "Billetera y tarjeta",
    "cripto": false,
    "reg": {
-    "AR": "PSP regulado por el BCRA"
+    "AR": "Naranja Digital Compañía Financiera S.A.U., entidad financiera autorizada por el BCRA; depósitos cubiertos por SEDESA"
    },
    "s": {
     "acc": [
@@ -23,25 +23,26 @@
      "La Voz menciona un ataque en 2021 sin detalles públicos; los casos recientes son suplantaciones por WhatsApp, no brechas propias."
     ],
     "reg": [
-     85,
-     "Opera regulada por el BCRA."
+     92,
+     "Tiene licencia de entidad financiera del BCRA (Naranja Digital Compañía Financiera) y los depósitos están cubiertos por el seguro SEDESA."
     ],
     "app": [
-     null,
-     "Sin informe de Exodus revisado todavía."
+     49,
+     "9 rastreadores (Adobe, Amplitude, AppsFlyer, Braze, Crashlytics, Firebase, Tag Manager, Qualtrics, Split). Permisos de contactos, ubicación precisa y estado del teléfono. Informe de la v4.47.2 (2024): puede estar desactualizado."
     ],
     "sop": [
      65,
      "Canales oficiales claros y campañas activas de prevención de estafas."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     80,
+     "Mozilla Observatory: B+ (80/100). Solo le falta Content Security Policy. naranjax.com, dic. 2026."
     ]
    },
    "pro": [
     "Biometría facial para ingresar",
-    "Educación anti estafas muy activa"
+    "Educación anti estafas muy activa",
+    "Licencia financiera y depósitos con seguro SEDESA"
    ],
    "con": [
     "Suplantación frecuente por WhatsApp (riesgo para el usuario, no falla propia)"
@@ -66,9 +67,21 @@
     [
      "iProUP: suplantación de Naranja X por WhatsApp",
      "https://www.iproup.com/finanzas/66058-se-hicieron-pasar-por-una-billetera-virtual-en-whatsapp-y-un-grave-error-los-delato"
+    ],
+    [
+     "Informe de Exodus Privacy (com.tarjetanaranja.ncuenta)",
+     "https://reports.exodus-privacy.eu.org/es/reports/com.tarjetanaranja.ncuenta/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.naranjax.com)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.naranjax.com"
+    ],
+    [
+     "Naranja X: licencia de entidad financiera (blog oficial)",
+     "https://www.naranjax.com/blog/que-es-una-fintech"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "mercadopago",
@@ -82,8 +95,8 @@
    "cripto": false,
    "reg": {
     "AR": "PSP registrado ante el BCRA",
-    "CL": "Regulación local: pendiente de verificar",
-    "UY": "Regulación local: pendiente de verificar"
+    "CL": "Mercado Pago Emisora S.A., emisor de tarjetas de prepago registrado en la CMF",
+    "UY": "MercadoPago Uruguay SRL, institución emisora de dinero electrónico regulada por el BCU"
    },
    "s": {
     "acc": [
@@ -96,29 +109,31 @@
     ],
     "reg": [
      85,
-     "PSP registrado ante el BCRA en Argentina. En Chile y Uruguay falta verificar el registro."
+     "Regulado en los tres países: PSP ante el BCRA (Argentina), emisor de prepago ante la CMF (Chile) y emisor de dinero electrónico ante el BCU (Uruguay)."
     ],
     "app": [
-     null,
-     "Sin informe de Exodus revisado todavía."
+     28,
+     "8 rastreadores (Adjust, Bugsnag, Facebook Analytics y Login, Firebase, Huawei HMS, IAB, OpenTelemetry) y 54 permisos: \"mostrar sobre otras apps\", ver todas las apps instaladas, contactos, micrófono, ubicación y número de teléfono. A favor: detecta capturas de pantalla y oculta ventanas superpuestas (protección contra malware). v2.465.2, dic. 2026."
     ],
     "sop": [
      55,
      "Según iProfesional, el soporte técnico responde en 48 a 72 horas hábiles; permite reportar problemas de seguridad 24 h desde la app."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     40,
+     "Mozilla Observatory: D+ (40/100). Faltan Content Security Policy y Referrer-Policy, cookies sin protecciones completas y sin integridad de subrecursos. mercadopago.com.ar, dic. 2026."
     ]
    },
    "pro": [
     "2FA con app autenticadora disponible",
     "Persona de confianza para bloqueo preventivo (Chile)",
-    "Dispositivos vinculados visibles y revocables"
+    "Dispositivos vinculados visibles y revocables",
+    "La app detecta capturas y bloquea ventanas superpuestas"
    ],
    "con": [
     "Filtración de 2022 en el ecosistema Mercado Libre",
-    "Blanco principal de estafas por robo de celular"
+    "Blanco principal de estafas por robo de celular",
+    "La app pide 54 permisos, incluido ver todas las apps instaladas"
    ],
    "tips": [
     "Activá 2FA con app autenticadora",
@@ -145,9 +160,25 @@
     [
      "Persona de confianza en Chile (El Mercurio vía FEN UChile)",
      "https://fen.uchile.cl/wp-content/uploads/2025/07/El-Mercurio-Finanzas-mercados-pag-2-Jaime-Ruiz-Tagle_compressed.pdf"
+    ],
+    [
+     "Informe de Exodus Privacy (com.mercadopago.wallet)",
+     "https://reports.exodus-privacy.eu.org/es/reports/com.mercadopago.wallet/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.mercadopago.com.ar)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.mercadopago.com.ar"
+    ],
+    [
+     "CMF: registro de emisores de prepago (Mercado Pago Emisora)",
+     "https://www.cmfchile.cl/portal/principal/623/w4-article-47006.html"
+    ],
+    [
+     "BCU: MercadoPago Uruguay SRL",
+     "https://www.bcu.gub.uy/Sistema-de-Pagos/Paginas/MercadoPago-Uruguay-SRL.aspx"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "lemon",
@@ -174,16 +205,16 @@
      "Inscripta como PSAV ante la CNV."
     ],
     "app": [
-     null,
-     "Sin informe de Exodus revisado todavía."
+     70,
+     "5 rastreadores (Adjust, Firebase, Huawei HMS, OneSignal, Sentry). Permisos de contactos y ubicación precisa. Informe de la v2.7.4 (2024): puede estar desactualizado."
     ],
     "sop": [
      55,
      "Notificó de forma directa a los usuarios afectados por la filtración."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     50,
+     "Mozilla Observatory: C (50/100). Faltan Content Security Policy, protección contra clickjacking e integridad de subrecursos. lemon.me, dic. 2026."
     ]
    },
    "pro": [
@@ -214,9 +245,17 @@
     [
      "Lemon suma biometría facial (iProUP)",
      "https://www.iproup.com/economia-digital/41497-lemon-busca-garantizar-mayor-proteccion-al-usuario"
+    ],
+    [
+     "Informe de Exodus Privacy (com.applemoncash)",
+     "https://reports.exodus-privacy.eu.org/es/reports/com.applemoncash/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.lemon.me)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.lemon.me"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "uala",
@@ -243,16 +282,16 @@
      "PSP registrado ante el BCRA."
     ],
     "app": [
-     50,
-     "Informe de Exodus de una versión anterior: varios rastreadores y permisos de ubicación, contactos y cuentas del teléfono."
+     37,
+     "12 rastreadores (Amplitude, AppsFlyer, Braze, Facebook Analytics y Login, Crashlytics, Firebase, Huawei HMS, Qualtrics, Sentry, Split, UXCam). Permisos de micrófono, contactos y ubicación precisa. Informe de la v3.189.1 (2024)."
     ],
     "sop": [
      55,
      "Devolvió el dinero en 2022; usuarios reportaron demoras en respuestas."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     75,
+     "Mozilla Observatory: B (75/100). Falta Content Security Policy y hay cookies sin todas las protecciones. uala.com.ar, dic. 2026."
     ]
    },
    "pro": [
@@ -260,7 +299,8 @@
    ],
    "con": [
     "Cuentas vaciadas en 2022 con causa discutida",
-    "La app pide permisos de contactos y ubicación (versión anterior)"
+    "La app pide permisos de contactos y ubicación (versión anterior)",
+    "12 rastreadores en la app, el máximo del ranking"
    ],
    "tips": [
     "Usá una contraseña única, no la de otros servicios",
@@ -282,9 +322,17 @@
     [
      "Informe de Exodus de Ualá (versión anterior)",
      "https://reports.exodus-privacy.eu.org/en/reports/171714/"
+    ],
+    [
+     "Informe de Exodus Privacy (ar.com.bancar.uala)",
+     "https://reports.exodus-privacy.eu.org/es/reports/ar.com.bancar.uala/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.uala.com.ar)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.uala.com.ar"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "belo",
@@ -311,8 +359,8 @@
      "PSAV ante la CNV. Mar. 2026: intimación por el token ARGt, levantada en abril."
     ],
     "app": [
-     70,
-     "3 rastreadores (pocos). Pide \"mostrar sobre otras apps\", permiso que usa el malware bancario (v7.5.0)."
+     68,
+     "3 rastreadores (Adjust, Google Analytics, Sentry), pocos para el rubro. Pide \"mostrar sobre otras apps\", el permiso que usa el malware bancario, y micrófono. v7.5.0, nov. 2025."
     ],
     "sop": [
      40,
@@ -320,7 +368,7 @@
     ],
     "web": [
      50,
-     "Mozilla Observatory: alrededor de 50/100. Tiene HSTS en precarga; faltan CSP y protección contra clickjacking."
+     "Mozilla Observatory: C (50/100). HSTS en precarga; faltan Content Security Policy, protección contra clickjacking e integridad de subrecursos. belo.app, dic. 2026."
     ]
    },
    "pro": [
@@ -352,9 +400,17 @@
     [
      "CNV: se levanta la intimación por ARGt",
      "https://www.cnv.gov.ar/DESCARGAS/alertas/blob/1A9D4BFF-6410-43A5-8684-C552D248358C"
+    ],
+    [
+     "Informe de Exodus Privacy (com.belo.android)",
+     "https://reports.exodus-privacy.eu.org/es/reports/com.belo.android/latest/"
+    ],
+    [
+     "Mozilla Observatory (belo.app)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=belo.app"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "prex",
@@ -367,9 +423,9 @@
    "t": "Cuenta y tarjeta prepaga",
    "cripto": false,
    "reg": {
-    "UY": "Institución emisora de dinero electrónico regulada por el BCU (Econstar S.A.)",
-    "AR": "Regulación local: pendiente de verificar",
-    "CL": "Regulación local: pendiente de verificar"
+    "UY": "Econstar S.A., institución emisora de dinero electrónico regulada por el BCU",
+    "AR": "Inscripta en el BCRA como proveedor de servicios de pago",
+    "CL": "Emite tarjetas de prepago desde 2024; no figura en el extracto consultado del registro de la CMF"
    },
    "s": {
     "acc": [
@@ -382,19 +438,19 @@
     ],
     "reg": [
      85,
-     "En Uruguay figura en el registro del BCU como emisora de dinero electrónico."
+     "Regulada por el BCU en Uruguay e inscripta como PSP en el BCRA en Argentina. En Chile opera desde 2024 con tarjeta de prepago."
     ],
     "app": [
-     null,
-     "Sin informe de Exodus revisado todavía."
+     61,
+     "6 rastreadores (AppsFlyer, Crashlytics, Firebase, Huawei HMS, MoEngage, Sentry). Permisos de micrófono, contactos y ubicación precisa. App de Uruguay v10.78, oct. 2026."
     ],
     "sop": [
      50,
      "Un reclamo público señala que no atiende los fines de semana; Prex aclara que no pide datos por Instagram."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     75,
+     "Mozilla Observatory: B (75/100). Faltan Content Security Policy e integridad de subrecursos. prexcard.com, dic. 2026."
     ]
    },
    "pro": [
@@ -421,9 +477,21 @@
     [
      "Prex, la billetera más usada en Uruguay (iProfesional)",
      "https://www.iprofesional.com/tecnologia/418963-prex-billetera-virtual-uruguaya-desembarca-en-la-argentina"
+    ],
+    [
+     "Informe de Exodus Privacy (air.Prex)",
+     "https://reports.exodus-privacy.eu.org/es/reports/air.Prex/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.prexcard.com)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.prexcard.com"
+    ],
+    [
+     "Prex inscripta en el BCRA como PSP (El Cronista)",
+     "https://www.cronista.com/finanzas-mercados/dolar-prex-por-que-el-boom-uruguayo-no-es-un-rulo-para-acceder-a-divisas"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "midinero",
@@ -450,24 +518,26 @@
      "Figura en el registro del BCU como emisora de dinero electrónico."
     ],
     "app": [
-     null,
-     "Sin informe de Exodus revisado todavía."
+     82,
+     "Solo 2 rastreadores (Crashlytics y Firebase), el mínimo del ranking. Permisos de contactos y ubicación precisa. v5.7.0, oct. 2026."
     ],
     "sop": [
-     null,
-     "Sin datos públicos suficientes."
+     60,
+     "Bloqueo de tarjeta desde la app y red presencial Redpagos en todo Uruguay. Como emisora regulada por el BCU debe tener un servicio de atención de reclamos, con instancia de denuncia ante el BCU."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     50,
+     "No medible: midinero.com.uy no respondió a Mozilla Observatory ni a SecurityHeaders (bloquea escáneres externos o conexiones desde fuera de Uruguay). Se asigna un puntaje neutro de 50. Dic. 2026."
     ]
    },
    "pro": [
+    "Solo 2 rastreadores en la app, el mínimo del ranking",
     "Doble factor al asociar el teléfono",
     "Sin incidentes públicos encontrados"
    ],
    "con": [
-    "Poca información pública para evaluar soporte"
+    "Su sitio web no se pudo analizar con escáneres externos",
+    "Pide permisos de contactos y ubicación"
    ],
    "tips": [
     "Asociá tu teléfono para activar el doble factor",
@@ -485,9 +555,21 @@
     [
      "Términos y condiciones de Midinero",
      "https://www.midinero.com.uy/wp-content/uploads/2023/11/TC-202310-Version-Web.pdf"
+    ],
+    [
+     "Informe de Exodus Privacy (com.midinero.mobile.myapp)",
+     "https://reports.exodus-privacy.eu.org/es/reports/com.midinero.mobile.myapp/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.midinero.com.uy)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.midinero.com.uy"
+    ],
+    [
+     "Denuncias de usuarios del sistema financiero (BCU)",
+     "https://www.gub.uy/tramites/denuncias-usuarios-sistema-financiero"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "mach",
@@ -514,16 +596,16 @@
      "Respaldada por Banco Bci, supervisado por la CMF."
     ],
     "app": [
-     null,
-     "Sin informe de Exodus revisado todavía."
+     57,
+     "7 rastreadores (AppsFlyer, Branch, Braze, Crashlytics, Firebase, New Relic, Segment). Permisos de micrófono, contactos y ubicación precisa. Informe de la v3.77.1 (2024)."
     ],
     "sop": [
      50,
      "Reclamos públicos por demoras en resolver fraudes (señal, no prueba)."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     25,
+     "Mozilla Observatory: D- (25/100), la peor nota del ranking. Faltan Content Security Policy, HSTS, protección contra clickjacking e integridad de subrecursos, y la redirección a HTTPS no es correcta. somosmach.com, dic. 2026."
     ]
    },
    "pro": [
@@ -531,7 +613,8 @@
     "Autenticación reforzada obligatoria en Chile"
    ],
    "con": [
-    "Fraude por suplantación en la apertura de cuentas (2024)"
+    "Fraude por suplantación en la apertura de cuentas (2024)",
+    "Sitio web con nota D- en Mozilla Observatory"
    ],
    "tips": [
     "Revisá que nadie haya abierto una cuenta MACH a tu nombre",
@@ -549,9 +632,17 @@
     [
      "CMF: vigencia plena de la NCG 538",
      "https://www.cmfchile.cl/portal/prensa/625/w4-article-112253.html"
+    ],
+    [
+     "Informe de Exodus Privacy (cl.bci.sismo.mach)",
+     "https://reports.exodus-privacy.eu.org/es/reports/cl.bci.sismo.mach/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.somosmach.com)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.somosmach.com"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   },
   {
    "id": "tenpo",
@@ -578,16 +669,16 @@
      "Obtuvo licencia bancaria de la CMF en enero de 2026."
     ],
     "app": [
-     null,
-     "Sin informe de Exodus revisado todavía."
+     50,
+     "5 rastreadores (CleverTap, Firebase, Sentry, Singular, UXCam). Pide \"mostrar sobre otras apps\", micrófono, contactos y ubicación precisa. v3.168.2, ago. 2026."
     ],
     "sop": [
      45,
      "Reclamos y fallos en contra por cómo gestionó casos de fraude."
     ],
     "web": [
-     null,
-     "Sin análisis web todavía."
+     55,
+     "Mozilla Observatory: C (55/100). Faltan Content Security Policy, HSTS e integridad de subrecursos. tenpo.cl, dic. 2026."
     ]
    },
    "pro": [
@@ -595,7 +686,8 @@
     "Sistema antifraude especializado"
    ],
    "con": [
-    "Gestión de fraudes cuestionada en tribunales"
+    "Gestión de fraudes cuestionada en tribunales",
+    "La app pide \"mostrar sobre otras apps\""
    ],
    "tips": [
     "Ante un fraude, denuncialo a Tenpo y a Carabineros de inmediato (Ley de Fraudes)",
@@ -617,12 +709,25 @@
     [
      "Alianza con Paygilant (CNN Chile)",
      "https://www.cnnchile.com/tecnologias/app-financiera-tecnologia-fraudes-electronicos-ciberseguidad_20200910/"
+    ],
+    [
+     "Informe de Exodus Privacy (com.krealo.tenpo)",
+     "https://reports.exodus-privacy.eu.org/es/reports/com.krealo.tenpo/latest/"
+    ],
+    [
+     "Mozilla Observatory (www.tenpo.cl)",
+     "https://developer.mozilla.org/en-US/observatory/analyze?host=www.tenpo.cl"
     ]
    ],
-   "rev": "2026-12-23"
+   "rev": "2026-12-24"
   }
  ],
  "changes": [
+  {
+   "d": "2026-12-24",
+   "t": "Datos completos de ciberseguridad",
+   "x": "Se suman los análisis de Exodus Privacy de las 9 apps y de Mozilla Observatory de cada sitio web, y se verifica la regulación de Mercado Pago en Chile y Uruguay, de Prex en Argentina y de Naranja X como entidad financiera. Todas las categorías tienen datos."
+  },
   {
    "d": "2026-12-24",
    "t": "Se agregan Chile y Uruguay",
