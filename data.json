@@ -1,0 +1,647 @@
+{
+ "updated": "2026-12-24",
+ "version": "0.3",
+ "wallets": [
+  {
+   "id": "naranjax",
+   "n": "Naranja X",
+   "c": [
+    "AR"
+   ],
+   "t": "Billetera y tarjeta",
+   "cripto": false,
+   "reg": {
+    "AR": "PSP regulado por el BCRA"
+   },
+   "s": {
+    "acc": [
+     80,
+     "Ingreso con biometría facial; bloquea contraseñas débiles (informó más de 1.000 claves bloqueadas)."
+    ],
+    "inc": [
+     70,
+     "La Voz menciona un ataque en 2021 sin detalles públicos; los casos recientes son suplantaciones por WhatsApp, no brechas propias."
+    ],
+    "reg": [
+     85,
+     "Opera regulada por el BCRA."
+    ],
+    "app": [
+     null,
+     "Sin informe de Exodus revisado todavía."
+    ],
+    "sop": [
+     65,
+     "Canales oficiales claros y campañas activas de prevención de estafas."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "Biometría facial para ingresar",
+    "Educación anti estafas muy activa"
+   ],
+   "con": [
+    "Suplantación frecuente por WhatsApp (riesgo para el usuario, no falla propia)"
+   ],
+   "tips": [
+    "Activá la biometría facial en la app",
+    "Nunca busques el teléfono de soporte en Google: usá solo el de la app"
+   ],
+   "src": [
+    [
+     "Naranja X bloquea más de 1.000 claves (Mercado)",
+     "https://mercado.com.ar/eventos/naranja-x-expuso-riesgos-de-estafas-digitales-y-bloquea-mas-de-1-000-claves"
+    ],
+    [
+     "Naranja X: biometría y filtración masiva (blog oficial)",
+     "https://www.naranjax.com/blog/saben-tu-patente-y-tu-sueldo-como-evitar-estafas-tras-la-filtracion-masiva"
+    ],
+    [
+     "La Voz: billeteras entre filtraciones y ataques",
+     "https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/ciudadanos/billeteras-virtuales-entre-filtraciones-y-ataques-piden-mas-regulaciones-de-seguridad"
+    ],
+    [
+     "iProUP: suplantación de Naranja X por WhatsApp",
+     "https://www.iproup.com/finanzas/66058-se-hicieron-pasar-por-una-billetera-virtual-en-whatsapp-y-un-grave-error-los-delato"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "mercadopago",
+   "n": "Mercado Pago",
+   "c": [
+    "AR",
+    "CL",
+    "UY"
+   ],
+   "t": "Billetera",
+   "cripto": false,
+   "reg": {
+    "AR": "PSP registrado ante el BCRA",
+    "CL": "Regulación local: pendiente de verificar",
+    "UY": "Regulación local: pendiente de verificar"
+   },
+   "s": {
+    "acc": [
+     80,
+     "Verificación en dos pasos por SMS, correo o app autenticadora, biometría y código de seguridad. En Chile sumó \"Persona de confianza\" para pedir el bloqueo preventivo de la cuenta."
+    ],
+    "inc": [
+     55,
+     "En 2022 Mercado Libre confirmó acceso indebido a datos de unos 300.000 usuarios y a código fuente. Hay fallos judiciales en ambos sentidos por robos de celular."
+    ],
+    "reg": [
+     85,
+     "PSP registrado ante el BCRA en Argentina. En Chile y Uruguay falta verificar el registro."
+    ],
+    "app": [
+     null,
+     "Sin informe de Exodus revisado todavía."
+    ],
+    "sop": [
+     55,
+     "Según iProfesional, el soporte técnico responde en 48 a 72 horas hábiles; permite reportar problemas de seguridad 24 h desde la app."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "2FA con app autenticadora disponible",
+    "Persona de confianza para bloqueo preventivo (Chile)",
+    "Dispositivos vinculados visibles y revocables"
+   ],
+   "con": [
+    "Filtración de 2022 en el ecosistema Mercado Libre",
+    "Blanco principal de estafas por robo de celular"
+   ],
+   "tips": [
+    "Activá 2FA con app autenticadora",
+    "Revisá Seguridad > Dispositivos vinculados y quitá los que no reconozcas",
+    "Configurá una persona de confianza si está disponible en tu país"
+   ],
+   "src": [
+    [
+     "Mercado Libre confirmó el hackeo de 2022 (iProfesional)",
+     "https://www.iprofesional.com/actualidad/358607-hackeo-de-mercado-libre-la-empresa-confirmo-el-hecho"
+    ],
+    [
+     "Fallo contra Mercado Pago por robo de celular (Diario Judicial)",
+     "https://www.diariojudicial.com/news-91352-mercado-paga"
+    ],
+    [
+     "Fallo a favor de Mercado Pago por falso phishing (iProfesional)",
+     "https://www.iprofesional.com/legales/430818-falso-reclamo-de-phishing-una-usuaria-pierde-juicio-contra-mercado-pago"
+    ],
+    [
+     "Consejos y tiempos de soporte (iProfesional)",
+     "https://www.iprofesional.com/tecnologia/453048-tu-cuenta-de-mercado-pago-puede-estar-en-peligro-5-tips-para-protegerla"
+    ],
+    [
+     "Persona de confianza en Chile (El Mercurio vía FEN UChile)",
+     "https://fen.uchile.cl/wp-content/uploads/2025/07/El-Mercurio-Finanzas-mercados-pag-2-Jaime-Ruiz-Tagle_compressed.pdf"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "lemon",
+   "n": "Lemon",
+   "c": [
+    "AR"
+   ],
+   "t": "Billetera cripto",
+   "cripto": true,
+   "reg": {
+    "AR": "PSAV inscripto ante la CNV"
+   },
+   "s": {
+    "acc": [
+     75,
+     "Biometría facial para validar identidad y cambios de dispositivo."
+    ],
+    "inc": [
+     55,
+     "Dic. 2025: se filtraron nombres y correos por un hackeo a su proveedor Mixpanel; notificó a los afectados. Mar. 2026: alerta por una app falsa (APK) que la suplanta."
+    ],
+    "reg": [
+     70,
+     "Inscripta como PSAV ante la CNV."
+    ],
+    "app": [
+     null,
+     "Sin informe de Exodus revisado todavía."
+    ],
+    "sop": [
+     55,
+     "Notificó de forma directa a los usuarios afectados por la filtración."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "Biometría facial ante cambio de dispositivo",
+    "Transparencia al notificar la filtración"
+   ],
+   "con": [
+    "Filtración de datos vía proveedor externo (2025)",
+    "Circula una app falsa que la imita"
+   ],
+   "tips": [
+    "Descargala solo desde Google Play o App Store, nunca un APK",
+    "Desconfiá de correos que usen tu nombre: pudo filtrarse"
+   ],
+   "src": [
+    [
+     "Lemon revela filtración vía Mixpanel (CriptoNoticias)",
+     "https://www.criptonoticias.com/tecnologia/lemon-cash-filtracion-usuarios/"
+    ],
+    [
+     "Qué datos se filtraron y medidas (iProUP)",
+     "https://www.iproup.com/economia-digital/62812-lemon-mixpanel-filtracion-datos-mensaje-usuarios-billetera-digital-medidas-seguridad"
+    ],
+    [
+     "Alerta por app falsa de Lemon (Descubre)",
+     "https://www.descubre.vc/noticia/alertan-sobre-aplicaci-n-falsa-que-suplanta-a-lemon-cash-para-estafar-comerciantes-2026-03-26"
+    ],
+    [
+     "Lemon suma biometría facial (iProUP)",
+     "https://www.iproup.com/economia-digital/41497-lemon-busca-garantizar-mayor-proteccion-al-usuario"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "uala",
+   "n": "Ualá",
+   "c": [
+    "AR"
+   ],
+   "t": "Billetera y tarjeta",
+   "cripto": false,
+   "reg": {
+    "AR": "PSP registrado ante el BCRA"
+   },
+   "s": {
+    "acc": [
+     65,
+     "Biometría disponible. Métodos de verificación en dos pasos no confirmados todavía."
+    ],
+    "inc": [
+     45,
+     "Feb. 2022: 68 cuentas vaciadas; la empresa lo atribuyó a phishing y devolvió el dinero, expertos dudaron. También se reportó una falla que mostró saldos en dólares inexistentes."
+    ],
+    "reg": [
+     85,
+     "PSP registrado ante el BCRA."
+    ],
+    "app": [
+     50,
+     "Informe de Exodus de una versión anterior: varios rastreadores y permisos de ubicación, contactos y cuentas del teléfono."
+    ],
+    "sop": [
+     55,
+     "Devolvió el dinero en 2022; usuarios reportaron demoras en respuestas."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "Devolvió el dinero a los afectados en 2022"
+   ],
+   "con": [
+    "Cuentas vaciadas en 2022 con causa discutida",
+    "La app pide permisos de contactos y ubicación (versión anterior)"
+   ],
+   "tips": [
+    "Usá una contraseña única, no la de otros servicios",
+    "Revisá en Ajustes del celular los permisos de contactos y ubicación"
+   ],
+   "src": [
+    [
+     "Ualá: vaciaron las cuentas de 68 usuarios (La Voz)",
+     "https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/negocios/uala-vaciaron-las-cuentas-de-68-usuarios"
+    ],
+    [
+     "Dudas sobre la app (LM Neuquén)",
+     "https://www.lmneuquen.com/vaciaron-68-cuentas-usuarios-uala-y-hay-dudas-la-app-n890981"
+    ],
+    [
+     "Falla de saldos en dólares (Aire de Santa Fe)",
+     "https://www.airedesantafe.com.ar/economia/usuarios-uala-denunciaron-que-les-aparecieron-8000-dolares-sus-cuentas-y-luego-desaparecieron-n617535/amp"
+    ],
+    [
+     "Informe de Exodus de Ualá (versión anterior)",
+     "https://reports.exodus-privacy.eu.org/en/reports/171714/"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "belo",
+   "n": "Belo",
+   "c": [
+    "AR"
+   ],
+   "t": "Billetera cripto y dólares",
+   "cripto": true,
+   "reg": {
+    "AR": "PSAV inscripto ante la CNV"
+   },
+   "s": {
+    "acc": [
+     65,
+     "El inicio de sesión se confirma por correo; ofrece 2FA opcional con app autenticadora."
+    ],
+    "inc": [
+     55,
+     "2026: condena en Tucumán porque no llegó el código de verificación y un usuario quedó semanas sin acceso. 2022: bug que duplicó transferencias."
+    ],
+    "reg": [
+     65,
+     "PSAV ante la CNV. Mar. 2026: intimación por el token ARGt, levantada en abril."
+    ],
+    "app": [
+     70,
+     "3 rastreadores (pocos). Pide \"mostrar sobre otras apps\", permiso que usa el malware bancario (v7.5.0)."
+    ],
+    "sop": [
+     40,
+     "En el caso judicial solo respondía un asistente automático durante semanas."
+    ],
+    "web": [
+     50,
+     "Mozilla Observatory: alrededor de 50/100. Tiene HSTS en precarga; faltan CSP y protección contra clickjacking."
+    ]
+   },
+   "pro": [
+    "Pocos rastreadores en la app",
+    "2FA con app autenticadora disponible"
+   ],
+   "con": [
+    "Recuperación de cuenta dependiente del correo",
+    "Soporte automatizado lento en casos críticos"
+   ],
+   "tips": [
+    "Activá 2FA con Authy o Google Authenticator (sin respaldo en la nube)",
+    "Desactivá \"mostrar sobre otras apps\" para Belo",
+    "Usá un correo personal, no corporativo"
+   ],
+   "src": [
+    [
+     "Fallo en Tucumán (La Gaceta)",
+     "https://www.lagaceta.com.ar/nota/1147117/seguridad/tucumano-gano-juicio-millonario-contra-billetera-virtual-dice-fallo.html"
+    ],
+    [
+     "Falla de la actualización de 2022 (iProUP)",
+     "https://www.iproup.com/economia-digital/36423-la-app-belo-presento-estas-fallas-y-sus-usuarios-se-quejaron"
+    ],
+    [
+     "Cómo activar 2FA (ayuda de Belo)",
+     "https://help.belo.app/en/articles/7424296-enable-two-factor-authentication-2fa"
+    ],
+    [
+     "CNV: se levanta la intimación por ARGt",
+     "https://www.cnv.gov.ar/DESCARGAS/alertas/blob/1A9D4BFF-6410-43A5-8684-C552D248358C"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "prex",
+   "n": "Prex",
+   "c": [
+    "UY",
+    "AR",
+    "CL"
+   ],
+   "t": "Cuenta y tarjeta prepaga",
+   "cripto": false,
+   "reg": {
+    "UY": "Institución emisora de dinero electrónico regulada por el BCU (Econstar S.A.)",
+    "AR": "Regulación local: pendiente de verificar",
+    "CL": "Regulación local: pendiente de verificar"
+   },
+   "s": {
+    "acc": [
+     65,
+     "Bloqueo y desbloqueo de tarjeta desde la app. Métodos de verificación en dos pasos no confirmados todavía."
+    ],
+    "inc": [
+     70,
+     "No encontramos brechas propias reportadas. Hay reclamos de usuarios engañados por perfiles falsos de Instagram que se hacen pasar por Prex."
+    ],
+    "reg": [
+     85,
+     "En Uruguay figura en el registro del BCU como emisora de dinero electrónico."
+    ],
+    "app": [
+     null,
+     "Sin informe de Exodus revisado todavía."
+    ],
+    "sop": [
+     50,
+     "Un reclamo público señala que no atiende los fines de semana; Prex aclara que no pide datos por Instagram."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "Regulada por el BCU en Uruguay",
+    "Sin brechas propias reportadas"
+   ],
+   "con": [
+    "Suplantación por Instagram",
+    "Atención limitada en fin de semana (según reclamo)"
+   ],
+   "tips": [
+    "Prex no pide datos por Instagram: ignorá esos mensajes",
+    "Bloqueá la tarjeta desde la app ante cualquier duda"
+   ],
+   "src": [
+    [
+     "Registro de instituciones del BCU",
+     "https://www.bcu.gub.uy/Sistema-de-Pagos/Paginas/Registro-de-Instituciones.aspx"
+    ],
+    [
+     "Reclamo por suplantación en Instagram (TuQuejaSuma)",
+     "https://tuquejasuma.com/tarjeta-prex/reclamos/estafa-prexar"
+    ],
+    [
+     "Prex, la billetera más usada en Uruguay (iProfesional)",
+     "https://www.iprofesional.com/tecnologia/418963-prex-billetera-virtual-uruguaya-desembarca-en-la-argentina"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "midinero",
+   "n": "Midinero",
+   "c": [
+    "UY"
+   ],
+   "t": "Cuenta y tarjeta prepaga",
+   "cripto": false,
+   "reg": {
+    "UY": "Institución emisora de dinero electrónico regulada por el BCU (Findarin S.A.)"
+   },
+   "s": {
+    "acc": [
+     75,
+     "Ingreso con huella o reconocimiento facial y doble factor al asociar el teléfono para hacer transacciones."
+    ],
+    "inc": [
+     75,
+     "No encontramos incidentes de seguridad públicos."
+    ],
+    "reg": [
+     85,
+     "Figura en el registro del BCU como emisora de dinero electrónico."
+    ],
+    "app": [
+     null,
+     "Sin informe de Exodus revisado todavía."
+    ],
+    "sop": [
+     null,
+     "Sin datos públicos suficientes."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "Doble factor al asociar el teléfono",
+    "Sin incidentes públicos encontrados"
+   ],
+   "con": [
+    "Poca información pública para evaluar soporte"
+   ],
+   "tips": [
+    "Asociá tu teléfono para activar el doble factor",
+    "Activá huella o reconocimiento facial"
+   ],
+   "src": [
+    [
+     "Midinero en App Store (funciones de seguridad)",
+     "https://apps.apple.com/uy/app/midinero-mi-app/id1263494371"
+    ],
+    [
+     "Registro de instituciones del BCU",
+     "https://www.bcu.gub.uy/Sistema-de-Pagos/Paginas/Registro-de-Instituciones.aspx"
+    ],
+    [
+     "Términos y condiciones de Midinero",
+     "https://www.midinero.com.uy/wp-content/uploads/2023/11/TC-202310-Version-Web.pdf"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "mach",
+   "n": "MACH",
+   "c": [
+    "CL"
+   ],
+   "t": "Cuenta digital de Banco Bci",
+   "cripto": false,
+   "reg": {
+    "CL": "Producto de Banco Bci, regulado por la CMF"
+   },
+   "s": {
+    "acc": [
+     80,
+     "Desde agosto de 2026 la norma NCG 538 de la CMF exige autenticación reforzada (dos factores) para transferencias en Chile."
+    ],
+    "inc": [
+     55,
+     "2024: Bci se querelló por un fraude con cédulas falsificadas para abrir cuentas MACH, que aprovechaba debilidades en la apertura de cuentas a distancia."
+    ],
+    "reg": [
+     85,
+     "Respaldada por Banco Bci, supervisado por la CMF."
+    ],
+    "app": [
+     null,
+     "Sin informe de Exodus revisado todavía."
+    ],
+    "sop": [
+     50,
+     "Reclamos públicos por demoras en resolver fraudes (señal, no prueba)."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "Respaldo de un banco grande",
+    "Autenticación reforzada obligatoria en Chile"
+   ],
+   "con": [
+    "Fraude por suplantación en la apertura de cuentas (2024)"
+   ],
+   "tips": [
+    "Revisá que nadie haya abierto una cuenta MACH a tu nombre",
+    "Activá la autenticación con biometría en la app"
+   ],
+   "src": [
+    [
+     "Fraude con cuentas MACH (The Clinic)",
+     "https://www.theclinic.cl/2024/03/27/millonario-fraude-cuentas-mach-denuncia-bci-querella-juzgado-clientes/"
+    ],
+    [
+     "Suplantación en apertura de cuentas (Chócale)",
+     "https://chocale.cl/2024/04/suplantacion-identidad-apertura-cuentas-mach-a-nombre-terceros-fraudes-millonarios/"
+    ],
+    [
+     "CMF: vigencia plena de la NCG 538",
+     "https://www.cmfchile.cl/portal/prensa/625/w4-article-112253.html"
+    ]
+   ],
+   "rev": "2026-12-23"
+  },
+  {
+   "id": "tenpo",
+   "n": "Tenpo",
+   "c": [
+    "CL"
+   ],
+   "t": "Neobanco y billetera",
+   "cripto": false,
+   "reg": {
+    "CL": "Tenpo Bank: licencia bancaria de la CMF (enero de 2026)"
+   },
+   "s": {
+    "acc": [
+     80,
+     "Sistema antifraude de Paygilant y autenticación reforzada obligatoria en Chile (NCG 538)."
+    ],
+    "inc": [
+     55,
+     "2025: un fraude con canjes de \"Puntos Tenpo\" llevó a bloquear cuentas de clientes; una Corte ordenó desbloquearlas por hacerlo sin orden judicial. 2026: una Corte rechazó que Tenpo cobrara a un cliente víctima de vishing."
+    ],
+    "reg": [
+     90,
+     "Obtuvo licencia bancaria de la CMF en enero de 2026."
+    ],
+    "app": [
+     null,
+     "Sin informe de Exodus revisado todavía."
+    ],
+    "sop": [
+     45,
+     "Reclamos y fallos en contra por cómo gestionó casos de fraude."
+    ],
+    "web": [
+     null,
+     "Sin análisis web todavía."
+    ]
+   },
+   "pro": [
+    "Licencia bancaria completa",
+    "Sistema antifraude especializado"
+   ],
+   "con": [
+    "Gestión de fraudes cuestionada en tribunales"
+   ],
+   "tips": [
+    "Ante un fraude, denuncialo a Tenpo y a Carabineros de inmediato (Ley de Fraudes)",
+    "Nunca compartas códigos por teléfono: es la base del vishing"
+   ],
+   "src": [
+    [
+     "CMF autoriza el funcionamiento de Tenpo Bank",
+     "https://www.cmfchile.cl/portal/prensa/625/w4-article-102942.html"
+    ],
+    [
+     "Corte ordena desbloqueo de cuentas (Diario Constitucional)",
+     "https://www.diarioconstitucional.cl/2025/06/25/corte-de-apelaciones-ordena-desbloqueo-de-cuentas-en-caso-tenpo/"
+    ],
+    [
+     "Corte rechaza cobro a víctima de vishing (Diario Constitucional)",
+     "https://www.diarioconstitucional.cl/2026/08/30/corte-rechaza-restitucion-de-fondos-exigida-por-tenpo-a-consumidor-victima-de-vishing/"
+    ],
+    [
+     "Alianza con Paygilant (CNN Chile)",
+     "https://www.cnnchile.com/tecnologias/app-financiera-tecnologia-fraudes-electronicos-ciberseguidad_20200910/"
+    ]
+   ],
+   "rev": "2026-12-23"
+  }
+ ],
+ "changes": [
+  {
+   "d": "2026-12-24",
+   "t": "Se agregan Chile y Uruguay",
+   "x": "Nuevas fichas de MACH, Tenpo, Prex y Midinero. Mercado Pago y Prex muestran la regulación de cada país."
+  },
+  {
+   "d": "2026-12-24",
+   "t": "Regla de datos mínimos",
+   "x": "Las billeteras con menos del 70% de datos van al final del ranking, marcadas como \"Pocos datos\"."
+  },
+  {
+   "d": "2026-12-24",
+   "t": "Historial, fechas y correcciones",
+   "x": "Cada ficha muestra su fecha de revisión. Se suma este historial y un formulario para reportar datos erróneos."
+  },
+  {
+   "d": "2026-12-23",
+   "t": "Primera versión",
+   "x": "Índice preliminar con cinco billeteras de Argentina: Naranja X, Mercado Pago, Lemon, Ualá y Belo."
+  }
+ ]
+}

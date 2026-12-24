@@ -1,0 +1,10 @@
+BILLESCORE - paquete web para Google Play
+
+1. Crea un repositorio publico en GitHub llamado "billescore".
+2. Sube todos estos archivos a la raiz del repositorio.
+3. En Settings > Pages, elige la rama "main" y la carpeta "/ (root)". Tu app queda en:
+   https://TU-USUARIO.github.io/billescore/
+4. Entra a https://www.pwabuilder.com, pega esa direccion y elige "Package for stores" > Android.
+   Descarga el paquete (.aab) y la clave de firma: GUARDA LA CLAVE, sin ella no puedes actualizar la app.
+5. Sube el .aab en Google Play Console junto con el icono, la imagen de portada y las capturas.
+6. Para actualizar notas o agregar billeteras, edita solo data.json en GitHub.

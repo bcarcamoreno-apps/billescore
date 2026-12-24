@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BilleScore</title>
+<meta name="claude:search" content="BilleScore: prototipo de app que califica la seguridad de billeteras virtuales de Argentina, Chile y Uruguay con un índice de 0 a 100 basado en fuentes públicas. Permite ver el ranking, comparar billeteras lado a lado por categoría, recibir una recomendación según tu perfil leer la metodología, ver el historial de cambios, reportar datos erróneos y conocer los planes gratuito, premium y para empresas. Estilo app móvil en blanco y negro con acento amarillo, similar a un comparador o ranking de consumo.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffe600">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ef);--mute:light-dark(#55554f,#b4b4ad);--plane:light-dark(#d8d8d4,#2c2c2a);--line:light-dark(#c4c4bf,#3a3a37);--card:light-dark(#f1f1ee,#232321);--y:#ffe600;--yink:#111;--bad:light-dark(#b3261e,#ff8a80);--mid:light-dark(#8a6d00,#ffd54f);--good:light-dark(#1b6e3a,#7ddc9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,label{font:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:84px}
+header{padding:20px max(16px,4vw) 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand svg{flex:none}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+main{flex:1;padding:0 max(16px,4vw)}
+h1{font-size:clamp(30px,7vw,40px);line-height:1.05;margin:22px 0 8px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.15;margin:28px 0 10px;font-weight:700}
+h3{font-size:17px;margin:18px 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.note{font-size:13px;color:var(--mute)}
+.hero{background:var(--plane);margin:18px calc(-1*max(16px,4vw)) 0;padding:20px max(16px,4vw)}
+.hero b{font-size:15px}
+.list{display:grid;gap:10px;margin:16px 0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;background:var(--card);border-radius:14px;text-decoration:none;min-height:72px}
+.row:focus-visible,button:focus-visible,label:focus-within,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rank{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);border:2px solid var(--ink)}
+.row:first-child .rank{background:var(--y);color:var(--yink);border-color:var(--y)}
+.rname{font-weight:700;font-size:17px}
+.rsub{font-size:13px;color:var(--mute)}
+.score{font-size:30px;font-weight:800;line-height:1;text-align:right}
+.score small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.bar{height:10px;background:var(--plane);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.bar.na i{background:transparent}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px;align-items:center;margin:12px 0}
+.cat span{font-size:14px}
+.cat b{text-align:right;font-size:15px}
+.cat .bar{grid-column:1/-1}
+.cat p{grid-column:1/-1;margin:2px 0 0;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--plane);margin:0 4px 4px 0}
+.tag.c{background:var(--y);color:var(--yink)}
+.big{display:flex;align-items:end;gap:14px;margin:6px 0 6px}
+.big strong{font-size:64px;line-height:.9;font-weight:800}
+.big span{color:var(--mute);font-size:14px;padding-bottom:6px}
+ul.k{padding-left:18px;margin:6px 0}
+ul.k li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{background:none;color:inherit;position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-weight:600}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip[aria-pressed=true],.chip:has(input:checked){background:var(--ink);color:var(--bg)}
+.cmp{overflow-x:auto;margin:14px 0}
+.cmp table{border-collapse:collapse;width:100%;min-width:320px}
+.cmp th,.cmp td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.cmp td.n{font-weight:800;font-size:16px}
+.cmp tr.best td.n{background:var(--y);color:var(--yink)}
+.win{color:var(--ink);background:var(--y);color:var(--yink);font-weight:800;padding:0 6px;border-radius:6px}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-weight:700;font-size:17px;margin-bottom:4px;padding:0}
+.result{margin:22px 0;padding:18px;background:var(--y);color:var(--yink);border-radius:16px}
+.result h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.result .w{font-size:30px;font-weight:800;line-height:1.1}
+.result p{margin:8px 0 0}
+.result a{font-weight:700}
+.alt{font-size:14px;margin-top:10px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;margin-top:10px}
+.src a{word-break:break-word}
+.src li{margin:6px 0;font-size:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs a{font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mute)}
+.credit{margin:0 0 12px;font-size:14px;color:var(--mute)}.credit a{color:var(--ink);font-weight:700;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:3px;display:inline-block;padding:10px 0}
+.plans{display:grid;gap:12px;margin:16px 0}.plan{padding:18px;border:2px solid var(--ink);border-radius:16px}.plan h3{margin:0 0 4px;font-size:20px}.plan.pro{background:var(--y);color:var(--yink);border-color:var(--y)}.price{font-size:34px;font-weight:800;margin:4px 0 0;line-height:1.1}.price small{font-size:15px;font-weight:600}.note2{margin:2px 0 6px;font-size:14px}.tagline{margin:10px 0 0;font-size:14px}.svc{display:grid;gap:10px;margin:14px 0}.svc>div{padding:16px;background:var(--card);border-radius:14px}.svc h3{margin:0 0 4px}.svc p{margin:4px 0 0}.price2{font-weight:800}.cta{display:inline-flex;align-items:center;text-decoration:none;margin:8px 0 6px}
+.fl{display:block;font-weight:700;margin:16px 0 6px}.in{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}.btn{margin-top:18px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}.fix{margin-top:16px;padding:16px;background:var(--card);border-radius:14px;white-space:pre-wrap;font-size:14px}.chg{border-left:4px solid var(--y);padding:4px 0 4px 14px;margin:18px 0}.chg time{font-size:13px;color:var(--mute)}.chg b{display:block;font-size:17px}.chg p{margin:4px 0 0}
+nav.tabs a[aria-current=page]{color:var(--ink)}
+nav.tabs a[aria-current=page] svg{background:var(--y);color:var(--yink);border-radius:10px}
+nav.tabs svg{width:34px;height:26px;padding:3px 7px}
+.foot{margin:30px 0 10px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 4 6v7c0 6.2 4.3 11.4 10 13 5.7-1.6 10-6.8 10-13V6L14 2Z" fill="#ffe600" stroke="currentColor" stroke-width="2"/><path d="m9.5 14 3 3 6-6" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>BilleScore</div>
+  <p>¿Qué tan segura es tu billetera? · Argentina, Chile y Uruguay</p>
+</header>
+
+<main>
+<section id="v-ranking">
+  <h1>¿Qué tan segura es tu billetera?</h1>
+  <p class="lead">Analizamos las principales billeteras de Argentina, Chile y Uruguay con fuentes públicas: regulación, incidentes, autenticación, privacidad de la app, soporte y web.</p>
+  <div class="chips" id="cFilter" role="group" aria-label="País"></div>
+  <div class="list" id="rankList"></div>
+  <p class="note">Prototipo con puntajes preliminares (metodología v0.1, diciembre de 2026). Tocá una billetera para ver el detalle y las fuentes. En Chile, Fpay (integrada a Banco Falabella) y Chek (cerrada en 2025) ya no operan como billeteras independientes.</p>
+</section>
+
+<section id="v-detalle" hidden></section>
+
+<section id="v-comparar" hidden>
+  <h1>Comparar</h1>
+  <p class="lead">Elegí dos o tres billeteras, de cualquier país.</p>
+  <div class="chips" id="cmpPick"></div>
+  <div id="cmpOut"></div>
+</section>
+
+<section id="v-recomendar" hidden>
+  <h1>¿Cuál te conviene?</h1>
+  <p class="lead">Tres preguntas y te sugerimos una, con cómo configurarla.</p>
+  <form id="quiz">
+    <fieldset><legend>¿Dónde vivís?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="pais" id="pais-ar" value="AR" checked>Argentina</label>
+        <label class="chip"><input type="radio" name="pais" id="pais-cl" value="CL">Chile</label>
+        <label class="chip"><input type="radio" name="pais" id="pais-uy" value="UY">Uruguay</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>¿Para qué la usás más?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="uso" id="uso-pagos" value="pagos" checked>Pagos y transferencias</label>
+        <label class="chip"><input type="radio" name="uso" id="uso-ahorro" value="ahorro">Ahorrar con rendimiento</label>
+        <label class="chip"><input type="radio" name="uso" id="uso-cripto" value="cripto">Cripto o dólar cripto</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>¿Cuánta plata dejás en la billetera?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="monto" id="monto-poco" value="poco">Poca, lo del día</label>
+        <label class="chip"><input type="radio" name="monto" id="monto-medio" value="medio" checked>Algo de ahorro</label>
+        <label class="chip"><input type="radio" name="monto" id="monto-mucho" value="mucho">Buena parte de mis ahorros</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>¿Qué te preocupa más?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="prio" id="prio-robo" value="robo" checked>Que me roben la cuenta</label>
+        <label class="chip"><input type="radio" name="prio" id="prio-soporte" value="soporte">Quedarme sin acceso</label>
+        <label class="chip"><input type="radio" name="prio" id="prio-datos" value="datos">Mis datos personales</label>
+      </div>
+    </fieldset>
+  </form>
+  <div id="recOut"></div>
+</section>
+
+<section id="v-metodologia" hidden>
+  <h1>Cómo calculamos el índice</h1>
+  <p class="lead">Solo usamos información pública. Nunca probamos ni atacamos los sistemas de las billeteras.</p>
+  <div id="methOut"></div>
+  <h2>Reglas</h2>
+  <ul class="k">
+    <li>Cada dato lleva su fuente y su fecha.</li>
+    <li>Separamos hechos confirmados, riesgos potenciales y buenas prácticas pendientes.</li>
+    <li>Si falta un dato, la categoría queda "sin dato" y no cuenta en el promedio. Mostramos qué porcentaje del índice tiene datos, y las billeteras con menos del 70% van al final del ranking marcadas como "Pocos datos".</li>
+    <li>Ninguna billetera puede pagar por mejorar su nota. La nota sube solo si mejora la seguridad.</li>
+    <li>Las billeteras y los usuarios pueden pedir corrección de datos con evidencia.</li>
+  </ul>
+  <p><a class="back" href="#cambios">Ver qué cambió →</a><br><a class="back" href="#corregir">Reportar un dato erróneo →</a></p>
+  <h2>Créditos</h2><p>Idea, metodología y desarrollo: <a href="https://www.linkedin.com/in/bcarcamoreno" target="_blank" rel="noopener"><b>Byron Cárcamo</b></a>, AI Engineer y Tech Lead con más de 15 años en banca y fintech.</p>
+  <p class="note">No estamos afiliados a ninguna billetera. Las marcas pertenecen a sus dueños y se mencionan con fines informativos. Esto no es asesoramiento financiero.</p>
+</section>
+
+<section id="v-planes" hidden>
+  <h1>Planes</h1>
+  <p class="lead">El índice es gratis para todos. La nota de una billetera nunca se vende: sube solo si mejora su seguridad.</p>
+  <div class="plans">
+    <div class="plan"><h3>Gratis</h3><p class="price">USD 0</p><ul class="k"><li>Ranking de Argentina, Chile y Uruguay</li><li>Ficha de cada billetera con fuentes</li><li>Comparador y recomendador</li><li>Historial de cambios</li></ul><p class="tagline">Es lo que estás usando ahora</p></div>
+    <div class="plan pro"><h3>Premium</h3><p class="price">USD 1,99 <small>por mes</small></p><p class="note2">o USD 14,99 por año</p><ul class="k"><li>Alertas cuando tu billetera tiene un incidente o cambia de nota</li><li>Detector de mensajes y links de estafa</li><li>Guía paso a paso para configurar la seguridad de cada billetera</li><li>Sin publicidad, siempre</li></ul><p class="tagline"><b>Próximamente en Google Play</b></p></div>
+  </div>
+
+  <h2>Para empresas</h2>
+  <p>Servicios para billeteras, fintech, bancos y medios. Ningún servicio cambia la nota pública.</p>
+  <div class="svc">
+    <div><h3>Informe detallado y plan de mejora</h3><p>Análisis completo de tu billetera con hallazgos priorizados y recomendaciones concretas.</p><p class="price2">Desde USD 500 por informe</p></div>
+    <div><h3>Monitoreo mensual</h3><p>Alertas de suplantación de marca (dominios, perfiles y apps falsas), seguimiento de tu nota y comparación con la competencia.</p><p class="price2">Desde USD 300 por mes</p></div>
+    <div><h3>Datos del índice</h3><p>Acceso a la base de datos y a la metodología para bancos, consultoras y medios.</p><p class="price2">A convenir</p></div>
+    <div><h3>Charlas e informe anual</h3><p>Ranking de seguridad de billeteras Latam para eventos, cámaras fintech y medios.</p><p class="price2">Desde USD 300</p></div>
+  </div>
+  <a class="btn cta" href="https://www.linkedin.com/in/bcarcamoreno" target="_blank" rel="noopener">Escribime por LinkedIn</a>
+  <p class="note">Precios de referencia en dólares, sin impuestos. Patrocinios solo de empresas de ciberseguridad que no son calificadas en el índice, siempre marcados como patrocinados.</p>
+</section>
+
+<section id="v-cambios" hidden>
+  <a class="back" href="#metodologia">← Método</a>
+  <h1>Qué cambió</h1>
+  <p class="lead">Cada cambio de datos o de nota queda registrado con su fecha.</p>
+  <div id="chgOut"></div>
+</section>
+
+<section id="v-corregir" hidden>
+  <a class="back" href="#metodologia">← Método</a>
+  <h1>Reportar un dato erróneo</h1>
+  <p class="lead">Si sos de una billetera o encontraste un dato desactualizado, contanos qué corregir y con qué evidencia. Revisamos cada pedido antes de cambiar una nota.</p>
+  <form id="fix">
+    <label class="fl" for="fix-w">Billetera</label>
+    <select id="fix-w" class="in"></select>
+    <label class="fl" for="fix-q">¿Qué dato está mal?</label>
+    <textarea id="fix-q" class="in" rows="3" placeholder="Ej.: Ya ofrecemos 2FA con app autenticadora"></textarea>
+    <label class="fl" for="fix-e">Enlace a la evidencia</label>
+    <input id="fix-e" class="in" type="url" placeholder="https://">
+    <button class="btn" type="submit">Preparar reporte</button>
+  </form>
+  <div id="fixOut"></div>
+</section>
+
+<p class="foot" id="foot">BilleScore · cargando datos…</p>
+<p class="credit"><a href="privacidad.html">Política de privacidad</a></p>
+<p class="credit">Creada por la mente creativa de <a href="https://www.linkedin.com/in/bcarcamoreno" target="_blank" rel="noopener">Byron Cárcamo</a></p>
+</main>
+
+<nav class="tabs" aria-label="Secciones"><div>
+  <a href="#ranking" data-v="ranking"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15V9M9 15V3M15 15V6M21 15v-4"/></svg>Ranking</a>
+  <a href="#comparar" data-v="comparar"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="7" height="14" rx="1.5"/><rect x="14" y="2" width="7" height="14" rx="1.5"/></svg>Comparar</a>
+  <a href="#recomendar" data-v="recomendar"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 5 5.4.8-3.9 3.8.9 5.4-5-2.6-5 2.6.9-5.4L4 7.8 9.4 7z"/></svg>Para vos</a>
+  <a href="#planes" data-v="planes"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M3 7h18M7 12h4"/></svg>Planes</a>
+  <a href="#metodologia" data-v="metodologia"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="7"/><path d="M12 8v5M12 5.2v.1"/></svg>Método</a>
+</div></nav>
+</div>
+
+<script>
+{
+const CATS=[
+ {k:'acc',n:'Acceso y autenticación',w:25,d:'Verificación en dos pasos, app autenticadora, biometría, primer factor de inicio de sesión.'},
+ {k:'inc',n:'Historial de incidentes',w:20,d:'Brechas, filtraciones, fallos judiciales, cuentas vaciadas y bugs reconocidos.'},
+ {k:'reg',n:'Regulación',w:15,d:'Registro ante el regulador de cada país (BCRA o CNV en Argentina, CMF en Chile, BCU en Uruguay), sanciones o intimaciones.'},
+ {k:'app',n:'Privacidad de la app',w:15,d:'Rastreadores y permisos peligrosos detectados por análisis estático (Exodus Privacy).'},
+ {k:'sop',n:'Recuperación y soporte',w:15,d:'Atención humana, tiempos de recuperación de cuenta y canales oficiales claros.'},
+ {k:'web',n:'Seguridad web',w:10,d:'HTTPS, encabezados de seguridad (Mozilla Observatory), security.txt.'}
+];
+let W=[],DATA=null;
+const CO={AR:'Argentina',CL:'Chile',UY:'Uruguay'};
+let country=(()=>{try{return localStorage.getItem('bs-country')||'all'}catch(e){return 'all'}})();
+const inC=w=>country==='all'||w.c.includes(country);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function total(w,wt){let a=0,b=0,all=0;CATS.forEach(c=>{const x=(wt?wt[c.k]:c.w);all+=x;const v=w.s[c.k][0];if(v!=null){a+=v*x;b+=x}});return {v:b?Math.round(a/b):0,cov:Math.round(b/all*100)}}
+const ranked=()=>W.filter(inC).map(w=>({w,t:total(w)})).sort((a,b)=>((b.t.cov>=70)-(a.t.cov>=70))||b.t.v-a.t.v);
+const lvl=v=>v>=75?'Buena':v>=60?'Aceptable':'Mejorable';
+function bar(v){return `<div class="bar${v==null?' na':''}"><i style="width:${v==null?0:v}%"></i></div>`}
+
+function renderFilter(){$('#cFilter').innerHTML=[['all','Todos'],['AR','Argentina'],['CL','Chile'],['UY','Uruguay']].map(([k,n])=>`<button type="button" class="chip" data-c="${k}" aria-pressed="${country===k}">${n}</button>`).join('')}
+function renderRank(){
+ $('#rankList').innerHTML=ranked().map((r,i)=>`<a class="row" href="#w-${r.w.id}"><span class="rank">${i+1}</span><span><span class="rname">${esc(r.w.n)}</span><br><span class="rsub">${r.w.c.map(x=>esc(CO[x])).join(', ')} · datos ${r.t.cov}%</span><div class="bar" style="margin-top:8px"><i style="width:${r.t.v}%"></i></div></span><span class="score">${r.t.v}<small>${r.t.cov<70?'Pocos datos':lvl(r.t.v)}</small></span></a>`).join('');
+}
+function renderDetail(id){
+ const w=W.find(x=>x.id===id);if(!w)return false;const t=total(w);
+ $('#v-detalle').innerHTML=`<a class="back" href="#ranking">← Ranking</a>
+ <h1>${esc(w.n)}</h1><p class="lead">${esc(w.t)} · ${w.c.map(x=>esc(CO[x])).join(', ')}</p>
+ <div class="big"><strong>${t.v}</strong><span>de 100 · ${lvl(t.v)}<br>Datos en el ${t.cov}% del índice</span></div>
+ <div class="hero"><b>Qué hacer si la usás</b><ul class="k">${w.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <h2>Por categoría</h2>
+ ${CATS.map(c=>{const [v,n]=w.s[c.k];return `<div class="cat"><span>${esc(c.n)}</span><b>${v==null?'—':v}</b>${bar(v)}<p>${esc(n)}</p></div>`}).join('')}
+ <h2>Regulación por país</h2><ul class="k">${w.c.map(x=>`<li><b>${esc(CO[x])}:</b> ${esc(w.reg[x])}</li>`).join('')}</ul>
+ <h2>A favor y en contra</h2>
+ <div>${w.pro.map(x=>`<span class="tag c">${esc(x)}</span>`).join('')}${w.con.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+ <h2>Fuentes</h2><ul class="src">${w.src.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul>
+ <p class="note">Ficha revisada el ${fd(w.rev)}. Puntajes preliminares basados solo en información pública. ¿Algún dato está mal? <a href="#corregir">Reportalo</a>.</p>`;
+ return true;
+}
+function renderPick(){
+ $('#cmpPick').innerHTML=W.map((w,i)=>`<label class="chip"><input type="checkbox" id="cmp-${w.id}" value="${w.id}"${i<3?' checked':''}>${esc(w.n)}</label>`).join('');
+}
+function renderCmp(){
+ let sel=[...document.querySelectorAll('#cmpPick input:checked')].map(i=>i.value);
+ if(sel.length>3){const last=document.activeElement;if(last&&last.type==='checkbox'){last.checked=false;sel=sel.filter(s=>s!==last.value)}}
+ const ws=sel.map(id=>W.find(w=>w.id===id));
+ if(ws.length<2){$('#cmpOut').innerHTML='<p class="note">Elegí al menos dos billeteras.</p>';return}
+ const tots=ws.map(w=>total(w).v),best=Math.max(...tots);
+ const rows=CATS.map(c=>{const vals=ws.map(w=>w.s[c.k][0]);const m=Math.max(...vals.filter(v=>v!=null));return `<tr><td>${esc(c.n)}</td>${vals.map(v=>`<td>${v==null?'—':(v===m&&vals.filter(x=>x===m).length===1?`<span class="win">${v}</span>`:v)}</td>`).join('')}</tr>`}).join('');
+ $('#cmpOut').innerHTML=`<div class="cmp"><table><thead><tr><th>Categoría</th>${ws.map(w=>`<th>${esc(w.n)}</th>`).join('')}</tr></thead><tbody><tr class="best"><td><b>Índice total</b></td>${tots.map(v=>`<td class="n" style="${v===best?'background:var(--y);color:var(--yink)':''}">${v}</td>`).join('')}</tr>${rows}</tbody></table></div>
+ <h2>Lo más fuerte y lo más débil</h2>
+ ${ws.map(w=>{const arr=CATS.filter(c=>w.s[c.k][0]!=null).map(c=>[c.n,w.s[c.k][0]]).sort((a,b)=>b[1]-a[1]);return `<p><b>${esc(w.n)}:</b> mejor en ${esc(arr[0][0].toLowerCase())} (${arr[0][1]}), más débil en ${esc(arr[arr.length-1][0].toLowerCase())} (${arr[arr.length-1][1]}).</p>`}).join('')}
+ <p class="note">"—" es sin dato: no cuenta en el total. En amarillo, la mejor de cada categoría.</p>`;
+}
+function renderRec(){
+ const f=new FormData($('#quiz'));const uso=f.get('uso'),monto=f.get('monto'),prio=f.get('prio');
+ const wt={};CATS.forEach(c=>wt[c.k]=c.w);
+ if(monto==='mucho'){wt.inc+=10;wt.sop+=10;wt.reg+=5}
+ if(monto==='poco'){wt.acc+=5}
+ if(prio==='robo'){wt.acc+=15;wt.inc+=5}
+ if(prio==='soporte'){wt.sop+=20}
+ if(prio==='datos'){wt.app+=15;wt.inc+=10}
+ const pais=f.get('pais');let pool=W.filter(w=>(pais==='all'||w.c.includes(pais))&&(uso==='cripto'?w.cripto:true));if(!pool.length){$('#recOut').innerHTML='<p class="note">No hay billeteras cripto analizadas en ese país todavía.</p>';return}
+ const r=pool.map(w=>({w,t:total(w,wt)})).sort((a,b)=>b.t.v-a.t.v);
+ const top=r[0],alt=r[1];
+ const why={robo:'acceso y autenticación',soporte:'recuperación y soporte',datos:'privacidad e historial de incidentes'}[prio];
+ $('#recOut').innerHTML=`<div class="result"><h3>Te sugerimos</h3><div class="w">${esc(top.w.n)} · ${top.t.v}/100</div>
+ <p>Ponderamos más ${why}${monto==='mucho'?', y como guardás bastante plata, también incidentes y soporte':''}${uso==='cripto'?'. Solo consideramos billeteras que operan cripto':''}${pais!=='all'?'. Solo billeteras disponibles en '+esc(CO[pais]):''}.</p>
+ <p><b>Configurala así:</b></p><ul class="k">${top.w.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <p><a href="#w-${top.w.id}">Ver la ficha completa →</a></p></div>
+ ${alt?`<p class="alt">Segunda opción: <b>${esc(alt.w.n)}</b> (${alt.t.v}/100). ${monto==='mucho'?'Si guardás mucho, repartí la plata en más de una billetera.':''}</p>`:''}
+ <p class="note">Recomendación orientativa basada en el índice preliminar. No es asesoramiento financiero.</p>`;
+}
+function renderMeth(){
+ const tw=CATS.reduce((a,c)=>a+c.w,0);
+ $('#methOut').innerHTML=CATS.map(c=>`<div class="cat"><span><b>${esc(c.n)}</b></span><b>${c.w}%</b><div class="bar"><i style="width:${c.w/tw*100*2.5}%"></i></div><p>${esc(c.d)}</p></div>`).join('')+
+ `<h2>Escala</h2><p><b>75 o más:</b> buena. <b>60 a 74:</b> aceptable. <b>Menos de 60:</b> mejorable.</p>`;
+}
+const VIEWS=['ranking','detalle','comparar','recomendar','planes','metodologia','cambios','corregir'];
+function route(){
+ let h=location.hash.slice(1)||'ranking',v=h;
+ if(h.startsWith('w-')){v=renderDetail(h.slice(2))?'detalle':'ranking'}
+ if(!VIEWS.includes(v))v='ranking';
+ VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===({detalle:'ranking',cambios:'metodologia',corregir:'metodologia'}[v]||v)));
+ document.querySelectorAll('nav.tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+ window.scrollTo(0,0);
+}
+function fd(d){if(!d)return '—';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}
+function renderChg(){$('#chgOut').innerHTML=DATA.changes.map(c=>`<div class="chg"><time>${esc(fd(c.d))}</time><b>${esc(c.t)}</b><p>${esc(c.x)}</p></div>`).join('')}
+function renderFix(){$('#fix-w').innerHTML=W.map(w=>`<option value="${esc(w.id)}">${esc(w.n)}</option>`).join('')}
+$('#fix').addEventListener('submit',e=>{e.preventDefault();const w=W.find(x=>x.id===$('#fix-w').value),q=$('#fix-q').value.trim(),ev=$('#fix-e').value.trim();
+ if(!q){$('#fixOut').innerHTML='<p class="note">Contanos qué dato está mal.</p>';return}
+ const txt=`Corrección para BilleScore\nBilletera: ${w.n}\nDato: ${q}\nEvidencia: ${ev||'(sin enlace)'}\nFicha revisada el: ${fd(w.rev)}`;
+ $('#fixOut').innerHTML=`<div class="fix" id="fixTxt"></div><button class="btn" type="button" id="fixCopy">Copiar reporte</button><p class="note">El canal de envío directo está en construcción. Por ahora copiá el reporte y envialo por el contacto de la app.</p>`;
+ $('#fixTxt').textContent=txt;
+ $('#fixCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);$('#fixCopy').textContent='Copiado'}catch(x){$('#fixCopy').textContent='Seleccioná el texto y copialo'}});
+});
+function boot(d,fromCache){DATA=d;W=d.wallets;
+ $('#foot').textContent=`BilleScore · prototipo v${d.version} · datos actualizados el ${fd(d.updated)}${fromCache?' (copia guardada, sin conexión)':''}`;
+ renderFilter();renderRank();renderPick();renderCmp();renderMeth();renderRec();renderChg();renderFix();route();}
+const KEY='bs-data';
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(x){}boot(d,false)}).catch(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(KEY))}catch(x){}if(c)boot(c,true);else $('#rankList').innerHTML='<p class="note">No pudimos cargar los datos. Revisá tu conexión y volvé a intentar.</p>'});
+$('#cFilter').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;country=b.dataset.c;try{localStorage.setItem('bs-country',country)}catch(x){}renderFilter();renderRank()});
+$('#cmpPick').addEventListener('change',renderCmp);
+$('#quiz').addEventListener('change',renderRec);
+$('#quiz').addEventListener('submit',e=>e.preventDefault());
+addEventListener('hashchange',route);
+}
+</script>
+<script>if('serviceWorker' in navigator&&!self.claude&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
