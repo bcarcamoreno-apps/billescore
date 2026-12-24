@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BilleScore</title>
-<meta name="claude:search" content="BilleScore: prototipo de app que califica la seguridad de billeteras virtuales de Argentina, Chile y Uruguay con un índice de 0 a 100 basado en fuentes públicas. Permite ver el ranking, comparar billeteras lado a lado por categoría, recibir una recomendación según tu perfil leer la metodología, ver el historial de cambios, reportar datos erróneos y conocer los planes gratuito, premium y para empresas. Estilo app móvil en blanco y negro con acento amarillo, similar a un comparador o ranking de consumo.">
+<meta name="claude:search" content="BilleScore: prototipo de app que, con técnicas de hacking ético de reconocimiento pasivo (OSINT), califica la seguridad de billeteras virtuales de Argentina, Chile y Uruguay con un índice de 0 a 100 basado en fuentes públicas. Permite ver el ranking, comparar billeteras lado a lado por categoría, recibir una recomendación según tu perfil leer la metodología, ver el historial de cambios, reportar datos erróneos y conocer los planes gratuito, premium y para empresas. Estilo app móvil en blanco y negro con acento amarillo, similar a un comparador o ranking de consumo.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffe600">
 <link rel="icon" href="icon-192.png">
@@ -101,7 +101,7 @@ nav.tabs svg{width:34px;height:26px;padding:3px 7px}
 <main>
 <section id="v-ranking">
   <h1>¿Qué tan segura es tu billetera?</h1>
-  <p class="lead">Analizamos las principales billeteras de Argentina, Chile y Uruguay con fuentes públicas: regulación, incidentes, autenticación, privacidad de la app, soporte y web.</p>
+  <p class="lead">Analizamos las principales billeteras de Argentina, Chile y Uruguay con técnicas de hacking ético de reconocimiento pasivo (OSINT): regulación, incidentes, autenticación, privacidad de la app, soporte y seguridad web.</p>
   <div class="chips" id="cFilter" role="group" aria-label="País"></div>
   <div class="list" id="rankList"></div>
   <p class="note">Prototipo con puntajes preliminares (metodología v0.1, diciembre de 2026). Tocá una billetera para ver el detalle y las fuentes. En Chile, Fpay (integrada a Banco Falabella) y Chek (cerrada en 2025) ya no operan como billeteras independientes.</p>
@@ -154,7 +154,16 @@ nav.tabs svg{width:34px;height:26px;padding:3px 7px}
 
 <section id="v-metodologia" hidden>
   <h1>Cómo calculamos el índice</h1>
-  <p class="lead">Solo usamos información pública. Nunca probamos ni atacamos los sistemas de las billeteras.</p>
+  <p class="lead">Aplicamos la primera fase de un pentest de hacking ético: el reconocimiento pasivo (OSINT). Es todo lo que un atacante puede averiguar de una billetera sin tocar sus sistemas.</p>
+  <h2>Técnicas que usamos</h2>
+  <ul class="k">
+    <li><b>Análisis estático de la app Android</b> con Exodus Privacy: rastreadores, permisos peligrosos y firma.</li>
+    <li><b>Auditoría de encabezados de seguridad web</b> con Mozilla Observatory: HTTPS, HSTS, Content Security Policy, protección contra clickjacking.</li>
+    <li><b>Inteligencia de fuentes abiertas:</b> incidentes, filtraciones, fallos judiciales, sanciones y reclamos públicos.</li>
+    <li><b>Revisión regulatoria</b> en los registros del BCRA, la CNV, la CMF y el BCU.</li>
+    <li><b>Evaluación de autenticación y recuperación de cuenta</b> según la documentación oficial de cada billetera.</li>
+  </ul>
+  <p class="note">No hacemos pruebas activas: no escaneamos servidores, no interceptamos tráfico ni probamos accesos. Esas pruebas solo se hacen con autorización escrita de la empresa.</p>
   <div id="methOut"></div>
   <h2>Reglas</h2>
   <ul class="k">
