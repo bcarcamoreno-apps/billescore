@@ -25,5 +25,42 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": "/billescore/",
+ "orientation": "portrait",
+ "categories": [
+  "finance",
+  "security",
+  "utilities"
+ ],
+ "screenshots": [
+  {
+   "src": "screenshot-1.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Ranking de billeteras"
+  },
+  {
+   "src": "screenshot-2.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Ficha con detalle y fuentes"
+  },
+  {
+   "src": "screenshot-3.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Comparador"
+  },
+  {
+   "src": "screenshot-4.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Recomendación según tu perfil"
+  }
  ]
 }
