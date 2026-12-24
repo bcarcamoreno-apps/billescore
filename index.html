@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BilleScore</title>
-<meta name="claude:search" content="BilleScore: prototipo de app que, con técnicas de hacking ético de reconocimiento pasivo (OSINT), califica la seguridad de billeteras virtuales de Argentina, Chile y Uruguay con un índice de 0 a 100 basado en fuentes públicas. Permite ver el ranking, comparar billeteras lado a lado por categoría, recibir una recomendación según tu perfil leer la metodología, ver el historial de cambios, reportar datos erróneos y dejar ideas o contactar al creador. Estilo app móvil en blanco y negro con acento amarillo, similar a un comparador o ranking de consumo.">
+<meta name="claude:search" content="BilleScore: prototipo de app que, con técnicas de hacking ético de reconocimiento pasivo (OSINT), califica la seguridad de billeteras virtuales de Argentina, Chile y Uruguay con un índice de 0 a 100 basado en fuentes públicas. Permite ver el ranking, comparar billeteras lado a lado por categoría, recibir una recomendación según tu perfil leer la metodología, ver el historial de cambios, reportar datos erróneos y conocer los planes gratuito, Protección Familia y para empresas. Estilo app móvil en blanco y negro con acento amarillo, similar a un comparador o ranking de consumo.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffe600">
 <link rel="icon" href="icon-192.png">
@@ -179,13 +179,23 @@ nav.tabs svg{width:34px;height:26px;padding:3px 7px}
 </section>
 
 <section id="v-planes" hidden>
-  <h1>BilleScore es gratis</h1>
-  <p class="lead">Queremos que cualquier persona sepa qué tan segura es su billetera antes de poner su plata. La nota de una billetera nunca se vende: sube solo si mejora su seguridad.</p>
+  <h1>Planes</h1>
+  <p class="lead">Consultar el índice es gratis para siempre. La nota de una billetera nunca se vende: sube solo si mejora su seguridad.</p>
   <div class="plans">
-    <div class="plan pro"><h3>¿Te sirvió?</h3><p>Contanos qué te gustaría que BilleScore haga por vos: alertas cuando tu billetera tenga un problema, un verificador de mensajes de estafa, ayuda para configurar la billetera de tus padres, sumar más billeteras o países.</p><a class="btn cta" href="https://www.linkedin.com/in/bcarcamoreno" target="_blank" rel="noopener">Dejame tu idea por LinkedIn</a></div>
-    <div class="plan"><h3>¿Sos de una billetera, fintech o cooperativa?</h3><p>Si querés entender tu nota, corregir un dato o conversar sobre la seguridad de tu producto, escribime.</p><a class="btn cta" href="https://www.linkedin.com/in/bcarcamoreno" target="_blank" rel="noopener">Escribime por LinkedIn</a><p class="note">También podés <a href="#corregir">reportar un dato erróneo</a>.</p></div>
+    <div class="plan"><h3>Gratis para siempre</h3><p class="price">USD 0</p><ul class="k"><li>Ranking de Argentina, Chile y Uruguay</li><li>Ficha de cada billetera con fuentes</li><li>Comparador y recomendador</li><li>Historial de cambios</li></ul><p class="tagline">Es lo que estás usando ahora</p></div>
+    <div class="plan pro"><h3>Protección Familia</h3><p class="price">USD 0,99 <small>por mes</small></p><p class="note2">Hasta 5 personas. O un pago único de USD 9,99 por año.</p><ul class="k"><li><b>Alerta inmediata</b> si la billetera de alguien de tu familia tiene un incidente o una estafa nueva circulando</li><li><b>Verificador de estafas:</b> pegás un mensaje, un link o una captura y te dice si es fraude</li><li><b>Chequeo guiado</b> para dejar bien configurada la billetera de tus padres o abuelos, paso a paso</li><li>Sin publicidad, siempre</li></ul><p class="tagline">Pensado para cuidar a los adultos mayores, el grupo más expuesto a fraudes digitales. <b>Próximamente en Google Play.</b></p></div>
   </div>
-  <p class="note">Compartí BilleScore con quien use billeteras virtuales: es la mejor forma de que el índice siga creciendo.</p>
+
+  <h2>Para empresas</h2>
+  <p>Servicios para billeteras, fintech, bancos, cooperativas y medios. Ningún servicio cambia la nota pública.</p>
+  <div class="svc">
+    <div><h3>Diagnóstico de seguridad y plan de mejora</h3><p>Análisis completo de tu billetera con técnicas de hacking ético de reconocimiento pasivo, hallazgos priorizados y recomendaciones concretas para subir tu nota.</p><p class="price2">Desde USD 500 por informe</p></div>
+    <div><h3>Monitoreo de suplantación de marca</h3><p>Detectamos dominios, perfiles y apps falsas que usan tu marca para estafar a tus clientes, y te ayudamos a pedir la baja.</p><p class="price2">Desde USD 300 por mes</p></div>
+    <div><h3>Capacitación anti estafas</h3><p>Charlas y material para tus clientes o empleados sobre cómo detectar fraudes digitales. Ideal para cooperativas, mutuales y municipios.</p><p class="price2">Desde USD 300 por charla</p></div>
+    <div><h3>Datos e informe anual</h3><p>Acceso a la base de datos del índice y al Ranking de seguridad de billeteras Latam para bancos, consultoras y medios.</p><p class="price2">A convenir</p></div>
+  </div>
+  <a class="btn cta" href="https://www.linkedin.com/in/bcarcamoreno" target="_blank" rel="noopener">Escribime por LinkedIn</a>
+  <p class="note">Precios de referencia en dólares, sin impuestos. Patrocinios solo de empresas de ciberseguridad que no son calificadas en el índice, siempre marcados como patrocinados.</p>
 </section>
 
 <section id="v-cambios" hidden>
@@ -220,7 +230,7 @@ nav.tabs svg{width:34px;height:26px;padding:3px 7px}
   <a href="#ranking" data-v="ranking"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15V9M9 15V3M15 15V6M21 15v-4"/></svg>Ranking</a>
   <a href="#comparar" data-v="comparar"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="7" height="14" rx="1.5"/><rect x="14" y="2" width="7" height="14" rx="1.5"/></svg>Comparar</a>
   <a href="#recomendar" data-v="recomendar"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 5 5.4.8-3.9 3.8.9 5.4-5-2.6-5 2.6.9-5.4L4 7.8 9.4 7z"/></svg>Para vos</a>
-  <a href="#planes" data-v="planes"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v10H9l-5 4z"/></svg>Contacto</a>
+  <a href="#planes" data-v="planes"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M3 7h18M7 12h4"/></svg>Planes</a>
   <a href="#metodologia" data-v="metodologia"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="7"/><path d="M12 8v5M12 5.2v.1"/></svg>Método</a>
 </div></nav>
 </div>
