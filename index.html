@@ -330,7 +330,7 @@ function renderFix(){$('#fix-w').innerHTML=W.map(w=>`<option value="${esc(w.id)}
 $('#fix').addEventListener('submit',e=>{e.preventDefault();const w=W.find(x=>x.id===$('#fix-w').value),q=$('#fix-q').value.trim(),ev=$('#fix-e').value.trim();
  if(!q){$('#fixOut').innerHTML='<p class="note">Contanos qué dato está mal.</p>';return}
  const txt=`Corrección para BilleScore\nBilletera: ${w.n}\nDato: ${q}\nEvidencia: ${ev||'(sin enlace)'}\nFicha revisada el: ${fd(w.rev)}`;
- $('#fixOut').innerHTML=`<div class="fix" id="fixTxt"></div><button class="btn" type="button" id="fixCopy">Copiar reporte</button><p class="note">El canal de envío directo está en construcción. Por ahora copiá el reporte y envialo por el contacto de la app.</p>`;
+ $('#fixOut').innerHTML=`<div class="fix" id="fixTxt"></div><button class="btn" type="button" id="fixCopy">Copiar reporte</button><a class="btn cta" href="https://www.linkedin.com/in/bcarcamoreno" target="_blank" rel="noopener">Enviar por LinkedIn</a><p class="note">Copiá el reporte y pegalo en un mensaje por LinkedIn.</p>`;
  $('#fixTxt').textContent=txt;
  $('#fixCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);$('#fixCopy').textContent='Copiado'}catch(x){$('#fixCopy').textContent='Seleccioná el texto y copialo'}});
 });
